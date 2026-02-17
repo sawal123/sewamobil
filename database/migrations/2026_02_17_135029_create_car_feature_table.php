@@ -13,9 +13,8 @@ return new class extends Migration
     {
         Schema::create('car_feature', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('icon')->nullable(); // optional kalau mau pakai icon
-            $table->timestamps();
+            $table->foreignId('car_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('feature_id')->constrained()->cascadeOnDelete();
         });
     }
 

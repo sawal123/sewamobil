@@ -30,6 +30,7 @@ return new class extends Migration
             $table->decimal('price_per_day', 12, 2);
 
             $table->text('description')->nullable();
+            $table->string('image')->nullable();
 
             $table->boolean('is_available')->default(true);
             $table->boolean('is_active')->default(true);
