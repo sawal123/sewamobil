@@ -34,16 +34,19 @@ class CarForm
                             ->maxLength(255),
 
                         Select::make('brand_id')
+                            ->label('Brand / Pabrikan')
                             ->relationship('brand', 'name')
                             ->searchable()
                             ->preload()
                             ->required(),
 
                         Select::make('category_id')
+                            ->label('Kategori')
                             ->relationship('category', 'name')
                             ->required(),
 
                         TextInput::make('year')
+                            ->label('Tahun')
                             ->numeric()
                             ->required(),
 
@@ -53,11 +56,17 @@ class CarForm
                             ->unique(ignoreRecord: true),
 
                         TextInput::make('seat')
-                            ->label('Jumlah Kursi')
+                            ->label('Kapasitas Penumpang (Seat)')
                             ->numeric()
                             ->required(),
 
+                        TextInput::make('luggage_capacity')
+                            ->label('Kapasitas Bagasi (Koper)')
+                            ->numeric()
+                            ->default(2),
+
                         Select::make('transmission')
+                            ->label('Transmisi')
                             ->options([
                                 'manual' => 'Manual',
                                 'matic' => 'Matic',
@@ -73,35 +82,63 @@ class CarForm
                             ]),
 
                         TextInput::make('price_per_day')
-                            ->label('Harga per Hari')
+                            ->label('Tarif Sewa Lepas Kunci / Hari')
                             ->numeric()
                             ->prefix('Rp')
                             ->required(),
+
+                        TextInput::make('driver_price_per_day')
+                            ->label('Biaya Sopir Tambahan / Hari')
+                            ->numeric()
+                            ->prefix('Rp')
+                            ->default(150000),
+
+                        TextInput::make('overtime_rate_per_hour')
+                            ->label('Denda Keterlambatan / Jam')
+                            ->numeric()
+                            ->prefix('Rp')
+                            ->default(50000),
 
                         Select::make('features')
                             ->multiple()
                             ->relationship('features', 'name')
                             ->preload()
-                            ->label('Fitur'),
+                            ->label('Fitur Unggulan'),
 
                         Textarea::make('description')
+                            ->label('Deskripsi Lengkap')
                             ->columnSpanFull(),
 
                         Toggle::make('is_available')
-                            ->label('Tersedia')
+                            ->label('Kondisi Siap Digunakan')
                             ->default(true),
 
                         Toggle::make('is_active')
-                            ->label('Aktif')
+                            ->label('Tampilkan di Website')
                             ->default(true),
-
                     ])
                     ->columns(2),
 
-                Section::make('Media')
+                Section::make('Foto & Galeri Unit Mobil')
                     ->schema([
                         FileUpload::make('image')
+                            ->label('Foto Utama (Cover)')
                             ->image()
+                            ->disk('public')
+                            ->visibility('public')
+                            ->directory('cars')
+                            ->imageEditor(),
+
+                        FileUpload::make('gallery')
+                            ->label('Galeri Foto Tambahan (Bisa Di-slide)')
+                            ->helperText('Unggah hingga 6 foto tambahan (tampak belakang, samping, interior). Bisa diurutkan ulang dengan drag & drop.')
+                            ->multiple()
+                            ->reorderable()
+                            ->appendFiles()
+                            ->maxFiles(6)
+                            ->image()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('cars')
                             ->imageEditor(),
                     ]),

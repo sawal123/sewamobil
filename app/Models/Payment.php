@@ -13,14 +13,27 @@ class Payment extends Model
         'booking_id',
         'payment_code',
         'payment_method',
+        'verified_by',
         'transaction_id',
         'amount',
         'payment_proof',
         'status',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'decimal:2',
+        ];
+    }
+
     public function booking()
     {
         return $this->belongsTo(Booking::class);
+    }
+
+    public function verifier()
+    {
+        return $this->belongsTo(User::class, 'verified_by');
     }
 }

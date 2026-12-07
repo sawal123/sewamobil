@@ -1,0 +1,361 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ==========================================================================
+   Motive Design System — Custom Theme for Filament 5 Admin Panel
+   Reference: stitch_ui_redesign_concept/code.html
+   ========================================================================== */
+
+:root {
+    --motive-amber: #F59E0B;
+    --motive-orange: #D97707;
+    --motive-canvas: #F4F2FD;
+    --motive-surface: #FFFFFF;
+    --motive-surface-container: #EEEDF7;
+    --motive-surface-high: #E8E7F1;
+    --motive-primary: #1A1C21;
+    --motive-primary-hover: #2E3036;
+    --motive-on-surface: #1A1B22;
+    --motive-on-surface-variant: #46474B;
+    --motive-outline-variant: rgba(198, 198, 203, 0.6);
+
+    --font-display: 'Alata', sans-serif;
+    --font-sans: 'Instrument Sans', sans-serif;
+    --font-mono: 'Red Hat Mono', monospace;
+}
+
+.dark {
+    --motive-canvas: #12131A;
+    --motive-surface: #1A1B22;
+    --motive-surface-container: #1E1F26;
+    --motive-surface-high: #292931;
+    --motive-primary: #F59E0B;
+    --motive-primary-hover: #D97707;
+    --motive-on-surface: #E3E1EC;
+    --motive-on-surface-variant: #C6C6CB;
+    --motive-outline-variant: rgba(70, 71, 75, 0.8);
+}
+
+/* Base Canvas & Typography */
+.fi-body {
+    background-color: var(--motive-canvas) !important;
+    color: var(--motive-on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.fi-header-heading,
+.fi-section-header-heading,
+.fi-modal-heading,
+.motive-headline {
+    font-family: var(--font-display) !important;
+    letter-spacing: -0.015em;
+}
+
+.motive-mono {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Sidebar — Clean White / Dark Surface with Crisp Divider */
+.fi-sidebar {
+    background-color: var(--motive-surface) !important;
+    border-inline-end: 1px solid var(--motive-outline-variant) !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-header {
+    background-color: var(--motive-surface) !important;
+    border-bottom: 1px solid var(--motive-outline-variant) !important;
+    box-shadow: none !important;
+}
+
+.fi-sidebar-item-btn {
+    border-radius: 12px !important;
+    transition: background-color 120ms ease-out, color 120ms ease-out !important;
+}
+
+.fi-sidebar-item-btn:hover {
+    background-color: var(--motive-surface-container) !important;
+}
+
+/* Active Sidebar Item — Signature Motive Dark Charcoal Pill (Light) / Amber (Dark) */
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: #1A1C21 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 6px rgba(26, 28, 33, 0.14) !important;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #FFFFFF !important;
+}
+
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: #F59E0B !important;
+    color: #1A1C21 !important;
+}
+
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-label,
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    color: #1A1C21 !important;
+}
+
+/* Sticky Glass Topbar */
+.fi-topbar {
+    background-color: color-mix(in srgb, var(--motive-surface) 92%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--motive-outline-variant) !important;
+    box-shadow: none !important;
+}
+
+/* Cards, Sections, Widgets & Tables — Rounded-xl (20px) Flat Material 3 Surfaces */
+.fi-section,
+.fi-wi-stats-overview-stat,
+.fi-ta-ctn,
+.fi-wi-chart,
+.fi-simple-main {
+    background-color: var(--motive-surface) !important;
+    border: 1px solid var(--motive-outline-variant) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+}
+
+.fi-wi-stats-overview-stat {
+    transition: border-color 120ms ease-out, transform 120ms ease-out;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    border-color: var(--motive-amber) !important;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-family: var(--font-display) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Tables */
+.fi-ta-header-ctn,
+.fi-ta-header-toolbar {
+    background-color: var(--motive-surface) !important;
+}
+
+.fi-ta-table thead {
+    background-color: var(--motive-canvas) !important;
+}
+
+.fi-ta-row:hover {
+    background-color: color-mix(in srgb, var(--motive-surface-container) 55%, transparent) !important;
+}
+
+/* Inputs, Selects, Textareas & Prefixes — Crisp Visible Border on Both Light & Dark */
+.fi-input-wrp {
+    border-radius: 12px !important;
+    background-color: var(--motive-canvas) !important;
+    border: 1px solid var(--motive-outline-variant) !important;
+    box-shadow: none !important;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out !important;
+}
+
+.dark .fi-input-wrp {
+    background-color: #14151C !important;
+    border: 1px solid rgba(144, 144, 149, 0.42) !important;
+}
+
+.fi-input-wrp:hover {
+    border-color: rgba(26, 28, 33, 0.45) !important;
+}
+
+.dark .fi-input-wrp:hover {
+    border-color: rgba(245, 158, 11, 0.55) !important;
+}
+
+.fi-input-wrp:focus-within {
+    background-color: var(--motive-surface) !important;
+    border-color: var(--motive-primary) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--motive-primary) 22%, transparent) !important;
+}
+
+.dark .fi-input-wrp:focus-within {
+    background-color: #1A1B22 !important;
+    border-color: #F59E0B !important;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22) !important;
+}
+
+.fi-input-wrp.fi-invalid {
+    border-color: #EF4444 !important;
+}
+
+.fi-input-wrp-prefix {
+    border-inline-end: 1px solid var(--motive-outline-variant) !important;
+}
+
+.dark .fi-input-wrp-prefix {
+    border-inline-end: 1px solid rgba(144, 144, 149, 0.35) !important;
+}
+
+.fi-input-wrp-suffix {
+    border-inline-start: 1px solid var(--motive-outline-variant) !important;
+}
+
+.dark .fi-input-wrp-suffix {
+    border-inline-start: 1px solid rgba(144, 144, 149, 0.35) !important;
+}
+
+/* Global Search & Table Search Input */
+.fi-global-search-field .fi-input-wrp,
+.fi-ta-search-field .fi-input-wrp {
+    border-radius: 9999px !important;
+}
+
+/* Primary Buttons — Motive Charcoal with Crisp Hover (Light) / Amber (Dark) */
+.fi-btn.fi-color-primary {
+    border-radius: 12px !important;
+    background-color: #1A1C21 !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    transition: background-color 120ms ease-out !important;
+}
+
+.fi-btn.fi-color-primary:hover {
+    background-color: #2E3036 !important;
+}
+
+.dark .fi-btn.fi-color-primary {
+    background-color: #F59E0B !important;
+    color: #1A1C21 !important;
+}
+
+.dark .fi-btn.fi-color-primary:hover {
+    background-color: #D97707 !important;
+}
+
+/* Pills & Badges */
+.fi-badge {
+    border-radius: 9999px !important;
+    font-weight: 600 !important;
+}
+
+/* Tabs */
+.fi-tabs {
+    background-color: var(--motive-surface-container) !important;
+    border-radius: 9999px !important;
+    padding: 4px !important;
+    border: 1px solid var(--motive-outline-variant) !important;
+    box-shadow: none !important;
+}
+
+.fi-tabs-item {
+    border-radius: 9999px !important;
+}
+
+.fi-tabs-item.fi-active {
+    background-color: var(--motive-amber) !important;
+    color: #1A1C21 !important;
+}
+
+/* Grid View Cards (Stitch / Motive Structured Card Layout) */
+.fi-ta-content-grid {
+    padding: 20px !important;
+    background-color: var(--motive-canvas) !important;
+    gap: 20px !important;
+}
+
+.fi-ta-content-grid .fi-ta-record {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 !important;
+    background-color: var(--motive-surface) !important;
+    border: 1px solid var(--motive-outline-variant) !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    transition: border-color 140ms ease-out, transform 140ms ease-out !important;
+}
+
+.fi-ta-content-grid .fi-ta-record:hover {
+    border-color: var(--motive-primary) !important;
+}
+
+.dark .fi-ta-content-grid .fi-ta-record:hover {
+    border-color: #F59E0B !important;
+}
+
+/* Position checkbox neatly top-left inline with the card code/title */
+.fi-ta-content-grid .fi-ta-record-checkbox {
+    position: absolute !important;
+    top: 22px !important;
+    left: 20px !important;
+    margin: 0 !important;
+    z-index: 10 !important;
+}
+
+.fi-ta-content-grid .fi-ta-record-with-content-prefix .motive-card-header-id {
+    padding-left: 28px !important;
+}
+
+.fi-ta-content-grid .fi-ta-record-content-ctn {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
+
+.fi-ta-content-grid .fi-ta-record-content {
+    padding: 20px 20px 16px 20px !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+}
+
+/* Full-bleed edge-to-edge card footer bar matching reference */
+.fi-ta-content-grid .fi-ta-actions {
+    margin: 0 !important;
+    width: 100% !important;
+    background-color: var(--motive-canvas) !important;
+    border-top: 1px solid var(--motive-outline-variant) !important;
+    padding: 12px 20px !important;
+    justify-content: flex-end !important;
+    gap: 12px !important;
+}
+
+.dark .fi-ta-content-grid .fi-ta-actions {
+    background-color: #14151C !important;
+}
+
+/* Skeleton Shimmer Loading Animation (Light & Dark Mode) */
+@keyframes motive-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.motive-shimmer {
+    background: linear-gradient(90deg, #EEEDF7 25%, #E3E1EC 50%, #EEEDF7 75%);
+    background-size: 200% 100%;
+    animation: motive-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .motive-shimmer {
+    background: linear-gradient(90deg, #22232C 25%, #2E303B 50%, #22232C 75%);
+    background-size: 200% 100%;
+    animation: motive-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Global Filament Lazy Widget Placeholder Enhancement */
+.fi-wi-placeholder {
+    border-radius: 20px !important;
+    border: 1px solid var(--motive-outline-variant) !important;
+    background: linear-gradient(90deg, var(--motive-surface) 25%, var(--motive-surface-container) 50%, var(--motive-surface) 75%) !important;
+    background-size: 200% 100% !important;
+    animation: motive-shimmer 1.4s ease-in-out infinite !important;
+}

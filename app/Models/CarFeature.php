@@ -2,17 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 
-class CarFeature extends Model
+class CarFeature extends Pivot
 {
-    //
-    public function car()
-    {
-        return $this->belongsToMany(Car::class);
-    }
-    public function feature()
-    {
-        return $this->belongsToMany(Feature::class);
-    }
+    protected $table = 'car_feature';
 }

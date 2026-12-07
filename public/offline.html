@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline — Motive Sewa Mobil</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <meta name="theme-color" content="#F59E0B">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #12131A;
+            color: #E3E1EC;
+            font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+            padding: 24px;
+        }
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: #1A1B22;
+            border: 1px solid rgba(70, 71, 75, 0.8);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+        }
+        .badge {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 16px;
+            background: #F59E0B;
+            color: #1A1C21;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #C6C6CB;
+            margin-bottom: 24px;
+        }
+        button {
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+            background: #F59E0B;
+            color: #1A1C21;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+        button:hover { background: #D97707; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="/images/logo.png" alt="Motive Logo" style="width:72px;height:72px;margin:0 auto 20px;border-radius:16px;display:block;object-fit:contain;">
+        <h1>Koneksi Terputus</h1>
+        <p>Motive Sewa Mobil sedang dalam mode offline. Periksa koneksi internet Anda lalu muat ulang halaman.</p>
+        <button type="button" onclick="window.location.reload()">Coba Muat Ulang</button>
+    </div>
+</body>
+</html>

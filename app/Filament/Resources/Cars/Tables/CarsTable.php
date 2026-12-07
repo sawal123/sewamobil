@@ -22,6 +22,7 @@ class CarsTable
         return $table
             ->columns([
                 ImageColumn::make('image')
+                    ->disk('public')
                     ->square(),
 
                 TextColumn::make('name')
@@ -36,6 +37,12 @@ class CarsTable
                     ->label('Kategori'),
 
                 TextColumn::make('price_per_day')
+                    ->label('Lepas Kunci')
+                    ->money('IDR')
+                    ->sortable(),
+
+                TextColumn::make('driver_price_per_day')
+                    ->label('+ Sopir')
                     ->money('IDR')
                     ->sortable(),
 

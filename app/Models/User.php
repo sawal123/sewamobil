@@ -24,6 +24,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'address',
+        'ktp_number',
+        'ktp_photo',
+        'sim_number',
+        'sim_photo',
+        'sim_verified_at',
+        'avatar',
+        'is_active',
+        'last_login_at',
     ];
 
     /**
@@ -45,6 +55,9 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'sim_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
+            'is_active' => 'boolean',
             'password' => 'hashed',
         ];
     }
@@ -59,5 +72,15 @@ class User extends Authenticatable
             ->take(2)
             ->map(fn($word) => Str::substr($word, 0, 1))
             ->implode('');
+    }
+
+    public function bookings()
+    {
+        return $this->hasMany(Booking::class);
+    }
+
+    public function driverBookings()
+    {
+        return $this->hasMany(Booking::class, 'driver_id');
     }
 }
