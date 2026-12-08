@@ -30,6 +30,7 @@ class Booking extends Model
         'subtotal',
         'driver_fee',
         'deposit_amount',
+        'dp_amount',
         'late_fee_amount',
         'total_amount',
         'status',
@@ -49,6 +50,7 @@ class Booking extends Model
             'subtotal' => 'decimal:2',
             'driver_fee' => 'decimal:2',
             'deposit_amount' => 'decimal:2',
+            'dp_amount' => 'decimal:2',
             'late_fee_amount' => 'decimal:2',
             'total_amount' => 'decimal:2',
         ];

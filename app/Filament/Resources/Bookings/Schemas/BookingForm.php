@@ -96,14 +96,19 @@ class BookingForm
 
                         Select::make('driver_id')
                             ->label('Pilih Driver / Sopir')
-                            ->relationship('driver', 'name', fn ($query) => $query->role('driver')->orWhere('id', '>', 0))
+                            ->relationship('driver', 'name', fn ($query) => $query->role('driver'))
                             ->searchable()
                             ->preload()
                             ->visible(fn ($get) => $get('rental_type') === 'with_driver'),
 
                         Select::make('user_id')
                             ->label('Akun Pengguna (Opsional)')
-                            ->relationship('user', 'name')
+                            ->helperText('Hanya menampilkan akun pelanggan (tidak termasuk Admin, Owner, atau Driver).')
+                            ->relationship(
+                                'user',
+                                'name',
+                                fn ($query) => $query->whereDoesntHave('roles', fn ($r) => $r->whereIn('name', ['admin', 'driver', 'owner']))
+                            )
                             ->searchable()
                             ->preload(),
                     ])
@@ -131,6 +136,8 @@ class BookingForm
                         FileUpload::make('customer_identity_photo')
                             ->label('Foto KTP / SIM')
                             ->image()
+                            ->disk('public')
+                            ->visibility('public')
                             ->directory('identities')
                             ->columnSpanFull(),
 
@@ -141,6 +148,7 @@ class BookingForm
                     ->columns(2),
 
                 Section::make('Jadwal & Lokasi Sewa')
+                    ->columnSpanFull()
                     ->schema([
                         DateTimePicker::make('start_date')
                             ->label('Waktu Mulai Sewa')
@@ -225,11 +233,15 @@ class BookingForm
                     ->columns(2),
 
                 Section::make('Rincian Biaya & Status')
+                    ->columnSpanFull()
                     ->schema([
                         TextInput::make('total_days')
                             ->label('Durasi (Hari)')
+                            ->helperText('Otomatis dihitung dari Waktu Mulai & Selesai Sewa.')
                             ->numeric()
                             ->default(1)
+                            ->disabled()
+                            ->dehydrated()
                             ->required(),
 
                         TextInput::make('price_per_day')
@@ -260,7 +272,14 @@ class BookingForm
                             ->label('Denda / Biaya Tambahan')
                             ->numeric()
                             ->prefix('Rp')
-                            ->default(0),
+                            ->default(0)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(function ($state, callable $get, callable $set): void {
+                                $total = (float) ($get('subtotal') ?? 0)
+                                    + (float) ($get('deposit_amount') ?? 0)
+                                    + (float) ($state ?? 0);
+                                $set('total_amount', $total);
+                            }),
 
                         TextInput::make('total_amount')
                             ->label('Total Pembayaran')
@@ -290,7 +309,31 @@ class BookingForm
                                 'refunded' => 'Dikembalikan (Refunded)',
                             ])
                             ->default('unpaid')
-                            ->required(),
+                            ->required()
+                            ->live()
+                            ->afterStateUpdated(function ($state, callable $set): void {
+                                if ($state !== 'partial') {
+                                    $set('dp_amount', 0);
+                                }
+                            }),
+
+                        TextInput::make('dp_amount')
+                            ->label('Nominal DP Dibayar')
+                            ->numeric()
+                            ->prefix('Rp')
+                            ->default(0)
+                            ->minValue(1)
+                            ->live(onBlur: true)
+                            ->visible(fn (callable $get): bool => $get('payment_status') === 'partial')
+                            ->required(fn (callable $get): bool => $get('payment_status') === 'partial')
+                            ->helperText(function (callable $get): string {
+                                $total = (float) ($get('total_amount') ?? 0);
+                                $dp = (float) ($get('dp_amount') ?? 0);
+                                $sisa = max(0, $total - $dp);
+
+                                return 'Sisa pelunasan: Rp ' . number_format($sisa, 0, ',', '.');
+                            })
+                            ->columnSpan(3),
 
                         Textarea::make('notes')
                             ->label('Catatan Khusus')
