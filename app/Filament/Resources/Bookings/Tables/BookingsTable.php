@@ -173,6 +173,13 @@ class BookingsTable
                             ->send();
                     }),
 
+                Action::make('invoice')
+                    ->label('Invoice')
+                    ->icon('heroicon-o-document-text')
+                    ->color('gray')
+                    ->url(fn (Booking $record): string => route('booking.invoice', ['booking_code' => $record->booking_code]))
+                    ->openUrlInNewTab(),
+
                 ViewAction::make(),
                 EditAction::make(),
             ])

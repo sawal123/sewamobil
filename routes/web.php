@@ -29,6 +29,15 @@ Route::get('/checkout/{car}', BookingCheckout::class)->name('booking.checkout');
 // E-Voucher & Status Pembayaran
 Route::get('/booking/{booking_code}', BookingDetail::class)->name('booking.detail');
 
+// Invoice Resmi (Export JPG, PDF & Print)
+Route::get('/booking/{booking_code}/invoice', function (string $booking_code) {
+    $booking = \App\Models\Booking::with(['car', 'driver', 'payments'])
+        ->where('booking_code', $booking_code)
+        ->firstOrFail();
+
+    return view('invoice', compact('booking'));
+})->name('booking.invoice');
+
 // Pelacakan Status Pesanan
 Route::get('/lacak', BookingTrack::class)->name('booking.track');
 

@@ -36,9 +36,18 @@
                         @if($booking->payment_status === 'paid') bg-emerald-600 text-white
                         @elseif($booking->payment_status === 'partial') bg-amber-600 text-white
                         @else bg-rose-600 text-white @endif">
-                        {{ $booking->payment_status === 'paid' ? 'Lunas' : 'Belum Lunas' }}
+                        {{ $booking->payment_status === 'paid' ? 'Lunas' : ($booking->payment_status === 'partial' ? 'DP' : 'Belum Lunas') }}
                     </span>
                 </div>
+
+                <a
+                    href="{{ route('booking.invoice', ['booking_code' => $booking->booking_code]) }}"
+                    target="_blank"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Invoice (JPG / PDF / Print)</span>
+                </a>
             </div>
         </div>
 
