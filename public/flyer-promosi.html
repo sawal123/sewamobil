@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyer Promosi — Aplikasi Web Sewa Mobil All-in-One (Motive.id)</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-display { font-family: 'Alata', sans-serif; }
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            body { background: #0F172A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .flyer-sheet { box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; width: 100% !important; max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen py-6 px-4 flex flex-col items-center">
+
+    <!-- Floating Action Bar (Hidden on Print/PDF) -->
+    <div class="no-print mb-5 w-full max-w-[820px] flex flex-wrap items-center justify-between gap-3 bg-slate-800/90 border border-slate-700 rounded-2xl px-4 py-3 text-white">
+        <div class="text-xs text-slate-300">
+            <strong class="text-amber-400">Flyer Siap Jual (A4 / Share WA):</strong> Klik <em>Cetak / Simpan PDF</em> atau screenshot untuk promosi ke klien rental mobil.
+        </div>
+        <button
+            type="button"
+            onclick="window.print()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-extrabold text-xs transition cursor-pointer"
+        >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Cetak / Simpan PDF (A4)
+        </button>
+    </div>
+
+    <!-- Main Flyer Sheet (A4 Proportion) -->
+    <main class="flyer-sheet w-full max-w-[820px] bg-[#0B1120] text-white rounded-[28px] overflow-hidden shadow-2xl border border-slate-700/80 relative">
+        <!-- Decorative Background Glows -->
+        <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.28),transparent_42%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.18),transparent_45%)]"></div>
+
+        <!-- TOP HEADER & HERO -->
+        <header class="relative px-8 pt-8 pb-6 border-b border-white/10">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="/images/logo.png" alt="Logo Aplikasi" class="w-12 h-12 rounded-2xl shadow-lg">
+                    <div>
+                        <span class="font-display text-2xl tracking-tight text-white">Motive<span class="text-amber-400">.id</span></span>
+                        <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Car Rental Web &amp; App Platform</span>
+                    </div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+                    Siap Pakai &bull; Bisa Custom Brand
+                </span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                <div class="md:col-span-7 space-y-3">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-emerald-400">
+                        Solusi Digitalisasi Bisnis Rental Mobil Modern
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black leading-[1.12] tracking-tight">
+                        Tingkatkan Omzet Rental Mobil Anda dengan <span class="text-amber-400">Website Booking Otomatis 24 Jam!</span>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Hentikan pencatatan manual dan risiko <em>double booking</em>. Kelola armada, jadwal lepas kunci &amp; sopir, pembayaran otomatis, hingga laporan omzet Owner dalam satu aplikasi web modern rasa aplikasi mobile (PWA).
+                    </p>
+                </div>
+
+                <!-- Visual Fleet Collage -->
+                <div class="md:col-span-5 grid grid-cols-2 gap-2.5">
+                    <div class="col-span-2 rounded-2xl overflow-hidden border border-white/15 aspect-[16/9] shadow-xl relative">
+                        <img src="/storage/cars/toyota-alphard.jpg" alt="Armada Premium" class="w-full h-full object-cover">
+                        <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-amber-400 text-[10px] font-bold">Booking Online 24/7</span>
+                    </div>
+                    <div class="rounded-xl overflow-hidden border border-white/15 aspect-video">
+                        <img src="/storage/cars/toyota-innova-zenix.jpg" alt="Innova Zenix" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden border border-white/15 aspect-video">
+                        <img src="/storage/cars/hyundai-ioniq-5.jpg" alt="Hyundai Ioniq 5" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Value Pills -->
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                    <span class="block text-lg font-black text-amber-400">PWA + SPA</span>
+                    <span class="text-[11px] text-slate-300">Bisa Di-install di HP</span>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                    <span class="block text-lg font-black text-emerald-400">Anti-Bentrok</span>
+                    <span class="text-[11px] text-slate-300">Cek Tanggal &amp; Jam</span>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                    <span class="block text-lg font-black text-sky-400">SEO Ready</span>
+                    <span class="text-[11px] text-slate-300">Sitemap &amp; JSON-LD</span>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3">
+                    <span class="block text-lg font-black text-purple-400">100% CMS</span>
+                    <span class="text-[11px] text-slate-300">Kelola dari Dashboard</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CORE FEATURES (2 COLUMNS: CUSTOMER PORTAL vs OWNER DASHBOARD) -->
+        <section class="relative px-8 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Column 1: Portal Pelanggan -->
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5 space-y-3.5">
+                <div class="flex items-center gap-2.5 border-b border-white/10 pb-3">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-slate-950 font-black text-sm flex items-center justify-center">01</span>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-white">Portal Pelanggan Modern (Mobile-First)</h2>
+                        <p class="text-[11px] text-slate-400">Pengalaman pesan cepat &lt; 3 menit di HP &amp; Desktop</p>
+                    </div>
+                </div>
+                <ul class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">&#10003;</span>
+                        <span><strong>Lepas Kunci &amp; Dengan Sopir:</strong> Kalkulasi tarif otomatis per hari, biaya sopir, &amp; uang jaminan.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">&#10003;</span>
+                        <span><strong>Validasi Jadwal Real-Time:</strong> Peringatan otomatis jika mobil sudah di-booking di tanggal &amp; jam sama.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">&#10003;</span>
+                        <span><strong>Multi-Foto Slider Armada:</strong> Galeri slide banyak sudut per unit + halaman khusus <em>Semua Armada</em>.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">&#10003;</span>
+                        <span><strong>Pembayaran Fleksibel &amp; E-Voucher:</strong> Transfer Bank manual (upload bukti) &amp; integrasi Midtrans + Lacak Pesanan.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-amber-400 font-bold">&#10003;</span>
+                        <span><strong>Tampilan Rasa Aplikasi HP:</strong> Menu <em>Fixed Bottom Navigation</em>, Modal Banner Promo, Galeri Pelanggan, Blog, &amp; Syarat Ketentuan.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Column 2: Dashboard Owner & Admin -->
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-5 space-y-3.5">
+                <div class="flex items-center gap-2.5 border-b border-white/10 pb-3">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center">02</span>
+                    <div>
+                        <h2 class="text-sm font-extrabold text-white">Dashboard Owner &amp; Admin (Filament 5)</h2>
+                        <p class="text-[11px] text-slate-400">Pantau bisnis, omzet, &amp; armada secara real-time</p>
+                    </div>
+                </div>
+                <ul class="space-y-2.5 text-xs text-slate-200 leading-relaxed">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold">&#10003;</span>
+                        <span><strong>Analitik Bisnis Lengkap:</strong> Grafik tren pendapatan 6 bulan, Top Performa Unit, &amp; persentase utilisasi armada.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold">&#10003;</span>
+                        <span><strong>Alert Operasional Harian:</strong> Notifikasi unit sedang jalan, <strong>Alert Overtime</strong>, jadwal pick-up, &amp; verifikasi transfer pending.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold">&#10003;</span>
+                        <span><strong>Tampilan Tabel &amp; Grid Card:</strong> Semua data bisa diubah antara mode Tabel atau Kartu Grid modern (Light &amp; Dark Mode).</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold">&#10003;</span>
+                        <span><strong>CMS Konten Mandiri:</strong> Atur Banner Promo Modal, Background Hero (opacity), Galeri Pelanggan (sort urutan), Blog, &amp; Pengaturan SEO langsung dari admin.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 font-bold">&#10003;</span>
+                        <span><strong>Multi-Role User:</strong> Pembagian hak akses Owner, Admin, Driver (verifikasi SIM), dan Pelanggan.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TECH STACK & BONUS STRIP -->
+        <section class="relative px-8 pb-6">
+            <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-emerald-500/15 border border-amber-400/30 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Keunggulan Teknis &amp; Bonus Pembelian</span>
+                    <p class="text-xs text-slate-200 mt-0.5">
+                        Dibangun dengan <strong>Laravel + Livewire + Filament 5 + Tailwind CSS</strong> &bull; Cepat, Aman, SEO Google (Sitemap XML &amp; JSON-LD), Gratis Custom Logo &amp; Warna Brand Anda!
+                    </p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs shrink-0">
+                    Free Demo &amp; Konsultasi!
+                </span>
+            </div>
+        </section>
+
+        <!-- FOOTER CTA / CONTACT -->
+        <footer class="relative bg-slate-950/90 border-t border-white/10 px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-400">Tertarik Memakai Aplikasi Ini untuk Bisnis Rental Anda?</p>
+                <h3 class="text-lg sm:text-xl font-black text-white mt-0.5">Hubungi Kami untuk Live Demo &amp; Penawaran Spesial!</h3>
+                <p class="text-xs text-slate-400 mt-1">Tersedia paket Terima Beres (Domain + Hosting + Setup Brand + Training Admin).</p>
+            </div>
+            <div class="flex flex-col items-center sm:items-end gap-1.5 shrink-0">
+                <a
+                    href="https://wa.me/6281234567890?text=Halo%2C%20saya%20tertarik%20dengan%20Aplikasi%20Website%20Sewa%20Mobil%20Motive.%20Boleh%20minta%20demo%20dan%20penawaran%20harganya%3F"
+                    target="_blank"
+                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg shadow-emerald-500/20 transition"
+                >
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    <span>WhatsApp: 0812-3456-7890</span>
+                </a>
+                <span class="text-[11px] text-slate-400">Ganti nomor WA di <code class="text-amber-300">public/flyer-promosi.html</code></span>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>
